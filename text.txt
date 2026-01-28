@@ -1,0 +1,115 @@
+--// RayField Library
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+--// Window
+local Window = Rayfield:CreateWindow({
+    Name = "Teleport + Speed | by: jack_yttr",
+    LoadingTitle = "Loading Script...",
+    LoadingSubtitle = "Script by: jack_yttr",
+    ConfigurationSaving = {
+        Enabled = false
+    }
+})
+
+--// Tab
+local MainTab = Window:CreateTab("Main", 4483362458)
+
+--// Player
+local Player = game.Players.LocalPlayer
+local Char = Player.Character or Player.CharacterAdded:Wait()
+local HRP = Char:WaitForChild("HumanoidRootPart")
+local Humanoid = Char:WaitForChild("Humanoid")
+
+--// CFrame Teleport Data
+local ZoneEnds = CFrame.new(
+    -9.43325996, -2.73187351, 2714.69067,
+    -0.999099433, 1.22922241e-08, -0.042430874,
+    1.32116886e-08, 1, -2.1389285e-08,
+    0.042430874, -2.19306049e-08, -0.999099433
+)
+
+local SaveZone = CFrame.new(
+    -0.154734612, 14.6032343, 34.6258278,
+    -0.974357247, 4.18578026e-08, 0.225006476,
+    3.9767329e-08, 1, -1.38227891e-08,
+    -0.225006476, -4.52042848e-09, -0.974357247
+)
+
+--// Teleport Buttons
+MainTab:CreateButton({
+    Name = "Teleport Zone Ends",
+    Callback = function()
+        HRP.CFrame = ZoneEnds
+        Rayfield:Notify({
+            Title = "Teleport",
+            Content = "Berhasil ke Zone Ends | by: jack_yttr",
+            Duration = 2
+        })
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Teleport Save Zone",
+    Callback = function()
+        HRP.CFrame = SaveZone
+        Rayfield:Notify({
+            Title = "Teleport",
+            Content = "Berhasil ke Save Zone | by: jack_yttr",
+            Duration = 2
+        })
+    end
+})
+
+--// Speed Slider
+MainTab:CreateSlider({
+    Name = "Speed",
+    Range = {16, 300},
+    Increment = 5,
+    Suffix = "WalkSpeed",
+    CurrentValue = 16,
+    Callback = function(Value)
+        Humanoid.WalkSpeed = Value
+    end
+})
+
+--// Delete Tsunami Button
+MainTab:CreateButton({
+    Name = "Hapus Tsunami",
+    Callback = function()
+        local tsu = workspace:FindFirstChild("Tsunamis")
+        if tsu then
+            tsu:Destroy()
+            Rayfield:Notify({
+                Title = "Success",
+                Content = "Tsunami berhasil dihapus | by: jack_yttr",
+                Duration = 3
+            })
+        else
+            Rayfield:Notify({
+                Title = "Info",
+                Content = "Data Tsunamis tidak ditemukan | by: jack_yttr",
+                Duration = 3
+            })
+        end
+    end
+})
+
+--// Take It Fast Button
+MainTab:CreateButton({
+    Name = "Take It Fast",
+    Callback = function()
+        local ProximityPromptHoldDuration = 0.001
+
+        for _, ProximityObject in pairs(workspace:GetDescendants()) do
+            if ProximityObject:IsA("ProximityPrompt") then
+                ProximityObject.HoldDuration = ProximityPromptHoldDuration
+            end
+        end
+
+        Rayfield:Notify({
+            Title = "Activated",
+            Content = "ProximityPrompt instan aktif | by: jack_yttr",
+            Duration = 3
+        })
+    end
+})
